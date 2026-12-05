@@ -83,7 +83,7 @@ reckon -e demo new demo && reckon -e demo apply examples/demo.json
 
 reckon -e demo board                  # all four alarms, frontier, verification queue
 reckon -e demo console                # -> <data root>/out/demo.html
-reckon -e demo recall host:portal01   # a technique that worked on a node like this
+reckon -e demo recall host:host01   # a technique that worked on a node like this
 ```
 
 `examples/demo.json` is a wholly fictional engagement built to fire every
@@ -165,6 +165,13 @@ section below it is a confident picture of an hour ago:
 | ⚠ STALE RECORDING | nothing has been recorded for 30 minutes |
 | ⚠ EMPTY DELTA | nothing since the last checkpoint — quiet, **or** unrecorded |
 | ★ UNRECORDED WORK | tool calls happened and none of them were written up |
+| ⚠ HOST WITHOUT ADDRESS | a host node carries its IP in no field, so the same machine can fork into two nodes |
+
+`reckon alarms` lists the full set by id (A1–A16): the recording alarms above, plus
+engagement alarms for an unrecorded decision, outstanding target changes, coverage
+floors (`unswept`, `untried`, `unentered` and their "blocked but…" forms, an
+unexercised reachable service, a negative never re-probed after a new identity) and
+crown jewels due a re-rank.
 
 **UNRECORDED WORK is the one that pays for the rest.** reckon keeps its own
 automatic log of activity, independent of what anyone remembers to write down. It
@@ -289,9 +296,11 @@ if you want one file several agents read.
 
 | Command | Question |
 |---|---|
+| `reckon board` · `status` | alarms, position, frontier, queue in one view |
 | `reckon frontier` | what is reachable now, reachable *if*, or needs discovery |
 | `reckon unrealized` | **objectives I can already satisfy and have not done** |
 | `reckon unmined` | **assets acquired and never examined**, oldest first |
+| `reckon unswept` · `untried` · `unentered` | recon never run on a surface · a held credential never tried on another kind of surface · a host on a held segment never entered |
 | `reckon stale` | nodes trusted on an active path without verification |
 | `reckon queue` | which single unverified link unlocks the most objectives |
 | `reckon why <obj>` | the path to an objective and what it rests on |
@@ -328,7 +337,7 @@ regeneration to pick up after every write.
 cannot contradict each other; keeping six hand-written files in sync is the
 failure this replaces.
 
-**MCP** — `reckon mcp` serves 19 tools over stdio JSON-RPC, stdlib only, no SDK.
+**MCP** — `reckon mcp` serves 20 tools over stdio JSON-RPC, stdlib only, no SDK.
 This is the landing surface for an agent's output: without it, everything the
 agent produces reaches the graph only if a human retypes it. Tool errors return
 inside the result, so the agent sees `unknown node id: host:TYPO` and corrects
